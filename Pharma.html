@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare - Pharmacy Management System</title>
+    <link rel="stylesheet" href="Pharma.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <img src="Pharmacore.jpg" alt="Pharmacore" width="100" height="100" class="logo-icon">
+            <div>
+                <h1>PharmaCare</h1>
+                <p>Smart Operations & Inventory Portal</p>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#inventory">Inventory</a>
+            <a href="#billing">Billing</a>
+            <a href="#prescriptions">Prescriptions</a>
+            <a href="#suppliers">Suppliers</a>
+            <a href="#customers">Customers</a>
+            <a href="#register">Staff</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <section id="dashboard" class="card-section">
+            <h2>Admin Dashboard &amp; Monitoring</h2>
+            <p class="section-desc">Real-time overview of pharmacy operations, alerts, and performance reports.</p>
+            
+            <div class="alert-box">
+                <h3>System Notifications &amp; Alerts</h3>
+                <ul>
+                    <li class="alert-item danger"><strong>Low Stock Alert:</strong> Amoxicillin 250mg has only 12 strips remaining.</li>
+                    <li class="alert-item warning"><strong>Expiry Notice:</strong> Cough Syrup Batch #B42 expires on 12/2026.</li>
+                </ul>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Total Medicines</span>
+                    <span class="metric-value">1,248</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Today's Sales</span>
+                    <span class="metric-value">₹18,450</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Pending Prescriptions</span>
+                    <span class="metric-value">4</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="inventory" class="card-section">
+            <h2>Medicine Inventory &amp; Expiry Tracking</h2>
+            <p class="section-desc">Search catalog, monitor stock levels, and add incoming medical batches.</p>
+
+            <form class="inline-form" action="#inventory" method="get">
+                <label for="search-med" class="sr-only">Search Medicine</label>
+                <input type="text" id="search-med" name="q" placeholder="Search by medicine name or batch ID...">
+                <button type="submit" class="btn btn-secondary">Search</button>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <caption>Current Stock &amp; Expiry Registry</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Batch ID</th>
+                            <th scope="col">Medicine Name</th>
+                            <th scope="col">Stock Quantity</th>
+                            <th scope="col">Expiry Date</th>
+                            <th scope="col">Unit Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">B-101</th>
+                            <td>Paracetamol 500mg</td>
+                            <td>450 strips <span class="badge ok">In Stock</span></td>
+                            <td>12/2027</td>
+                            <td>₹30</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">B-205</th>
+                            <td>Amoxicillin 250mg</td>
+                            <td>12 strips <span class="badge low">Low Stock</span></td>
+                            <td>04/2026</td>
+                            <td>₹120</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">B-310</th>
+                            <td>Cetirizine 10mg</td>
+                            <td>300 strips <span class="badge ok">In Stock</span></td>
+                            <td>09/2028</td>
+                            <td>₹30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <form class="styled-form" action="#inventory" method="post">
+                <fieldset>
+                    <legend>Add New Medicine</legend>
+                    <div class="form-grid">
+                        <div>
+                            <label for="med-name">Medicine Name</label>
+                            <input type="text" id="med-name" name="med_name" required placeholder="e.g. Pantoprazole 40mg">
+                        </div>
+                        <div>
+                            <label for="batch-id">Batch ID</label>
+                            <input type="text" id="batch-id" name="batch_id" required placeholder="e.g. B-402">
+                        </div>
+                        <div>
+                            <label for="stock-qty">Stock Quantity</label>
+                            <input type="number" id="stock-qty" name="stock_qty" required min="1" placeholder="150">
+                        </div>
+                        <div>
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="date" id="expiry-date" name="expiry_date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save to Inventory</button>
+                </fieldset>
+            </form>
+        </section>
+
+        <section id="billing" class="card-section">
+            <h2>Sales &amp; Billing Management</h2>
+            <p class="section-desc">Process customer sales, compute bill totals, and generate invoices.</p>
+
+            <div class="split-layout">
+                <form class="styled-form" action="#billing" method="post">
+                    <fieldset>
+                        <legend>Create Sales Invoice</legend>
+                        <label for="cust-name">Customer Name</label>
+                        <input type="text" id="cust-name" name="cust_name" required placeholder="Full name">
+
+                        <label for="cust-phone">Phone Number</label>
+                        <input type="tel" id="cust-phone" name="cust_phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+
+                        <label for="select-med">Select Medicine</label>
+                        <select id="select-med" name="select_med">
+                            <option>Paracetamol 500mg (₹30)</option>
+                            <option>Amoxicillin 250mg (₹120)</option>
+                            <option>Cetirizine 10mg (₹30)</option>
+                        </select>
+
+                        <label for="bill-qty">Quantity</label>
+                        <input type="number" id="bill-qty" name="bill_qty" value="1" min="1" required>
+
+                        <button type="submit" class="btn btn-primary">Generate Invoice</button>
+                    </fieldset>
+                </form>
+
+                <div class="table-container">
+                    <table>
+                        <caption>Recent Sales Invoices</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Invoice #</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Items</th>
+                                <th scope="col">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">#INV-101</th>
+                                <td>Rahul Sharma</td>
+                                <td>Paracetamol (2)</td>
+                                <td>₹60</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">#INV-102</th>
+                                <td>Priya Nair</td>
+                                <td>Amoxicillin (1)</td>
+                                <td>₹120</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="prescriptions" class="card-section">
+            <h2>Prescription Records Handling</h2>
+            <p class="section-desc">Upload and verify doctor prescriptions for restricted medicine dispensing.</p>
+
+            <form class="styled-form" action="#prescriptions" method="post">
+                <fieldset>
+                    <legend>Log Doctor Prescription</legend>
+                    <div class="form-grid">
+                        <div>
+                            <label for="rx-patient">Patient Name</label>
+                            <input type="text" id="rx-patient" name="rx_patient" required placeholder="Patient full name">
+                        </div>
+                        <div>
+                            <label for="rx-doctor">Prescribing Doctor</label>
+                            <input type="text" id="rx-doctor" name="rx_doctor" required placeholder="Dr. Name &amp; Reg No.">
+                        </div>
+                    </div>
+                    <label for="rx-file">Upload Prescription File</label>
+                    <input type="file" id="rx-file" name="rx_file" accept=".jpg,.png,.pdf">
+                    
+                    <button type="submit" class="btn btn-primary">Verify &amp; Save Prescription</button>
+                </fieldset>
+            </form>
+        </section>
+
+        <section id="suppliers" class="card-section">
+            <h2>Supplier Management &amp; Purchase Records</h2>
+            <p class="section-desc">Manage wholesale suppliers and track incoming stock purchase orders.</p>
+
+            <div class="split-layout">
+                <ul class="info-list">
+                    <li><strong>MediCorp Distributors</strong><br>Contact: 9876543210 (Active Supplier)</li>
+                    <li><strong>HealthLine Pharma</strong><br>Contact: 9123456780 (Active Supplier)</li>
+                </ul>
+
+                <form class="styled-form" action="#suppliers" method="post">
+                    <fieldset>
+                        <legend>Record Purchase Order</legend>
+                        <label for="sup-name">Supplier Name</label>
+                        <input type="text" id="sup-name" name="sup_name" required placeholder="Distributor company">
+
+                        <label for="po-amount">Purchase Amount (₹)</label>
+                        <input type="number" id="po-amount" name="po_amount" required min="1" placeholder="15000">
+
+                        <button type="submit" class="btn btn-primary">Save Purchase Record</button>
+                    </fieldset>
+                </form>
+            </div>
+        </section>
+
+        <section id="customers" class="card-section">
+            <h2>Customer Records</h2>
+            <p class="section-desc">Maintained database of regular patients and health histories.</p>
+            <ul class="info-list">
+                <li><strong>Rahul Sharma</strong> — Phone: 9811223344 — Last Visit: 18-11-2026</li>
+                <li><strong>Meera Krishnan</strong> — Phone: 9845012345 — Chronic Refill Patient</li>
+            </ul>
+        </section>
+
+        <section id="register" class="card-section">
+            <h2>Staff &amp; User Registration</h2>
+            <p class="section-desc">Create secure accounts for pharmacists, inventory managers, and admins.</p>
+
+            <form class="styled-form narrow-form" action="#register" method="post">
+                <fieldset>
+                    <legend>New Staff Account</legend>
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="full_name" required placeholder="Staff member name">
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="staff@pharmacare.com">
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="6" placeholder="At least 6 characters">
+
+                    <label for="role">System Role</label>
+                    <select id="role" name="role">
+                        <option>Pharmacist</option>
+                        <option>Inventory Manager</option>
+                        <option>Admin</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">Register Account</button>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 PharmaCare System. Developed for CSE326 Web Development Lab Project.</p>
+    </footer>
+    <script src="pharmacore.js"></script>
+
+</body>
+</html>
